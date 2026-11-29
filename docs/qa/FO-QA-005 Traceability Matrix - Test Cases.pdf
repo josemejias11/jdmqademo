@@ -7,7 +7,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 29056 >>
+<< /Length 29059 >>
 stream
 q
 50.4 63.409 621 494.591 re W n
@@ -962,7 +962,7 @@ q
 BT
 /F1 10 Tf
 1 0 0 1 206.4 322.109 Tm
-(Logout redirects to login) Tj
+(Logout returns to login) Tj
 ET
 Q
 q
@@ -1826,7 +1826,7 @@ q
 BT
 /F1 10 Tf
 1 0 0 1 206.4 82.109 Tm
-(Create a task with maximum-length values) Tj
+(Reject a task description over 500 characters) Tj
 ET
 Q
 q
@@ -3854,21 +3854,21 @@ endobj
 xref
 0 14
 0000000000 65535 f 
-0000059473 00000 n 
-0000059522 00000 n 
-0000059599 00000 n 
+0000059476 00000 n 
+0000059525 00000 n 
+0000059602 00000 n 
 0000000015 00000 n 
 0000000112 00000 n 
 0000000214 00000 n 
-0000029323 00000 n 
-0000029459 00000 n 
-0000033539 00000 n 
-0000033675 00000 n 
-0000055926 00000 n 
-0000056064 00000 n 
-0000059335 00000 n 
+0000029326 00000 n 
+0000029462 00000 n 
+0000033542 00000 n 
+0000033678 00000 n 
+0000055929 00000 n 
+0000056067 00000 n 
+0000059338 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 3 0 R >>
 startxref
-59736
+59739
 %%EOF

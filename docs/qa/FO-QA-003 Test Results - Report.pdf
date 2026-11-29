@@ -835,7 +835,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F14 6 0 R >> >> /Contents 9 0 R >>
 endobj
 11 0 obj
-<< /Length 8434 >>
+<< /Length 8828 >>
 stream
 q
 50.4 543 456 15 re W n
@@ -1343,6 +1343,35 @@ BT
 (Risks accepted / conditions) Tj
 ET
 Q
+q
+211.65 209.25 140.25 48 re W n
+0 0 0 rg
+BT
+/F1 10 Tf
+1 0 0 1 213.15 247.75 Tm
+(Visual baselines) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 213.15 235.75 Tm
+(\(TC-VIS-001..004\) were) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 213.15 223.75 Tm
+(created from this build on) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 213.15 211.75 Tm
+(2026-11-29 just before the) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 213.15 199.75 Tm
+(run, so this cycle only) Tj
+ET
+Q
 Q
 q
 50.4 194.25 456 348.75 re W n
@@ -1365,9 +1394,9 @@ endobj
 xref
 0 13
 0000000000 65535 f 
-0000024053 00000 n 
-0000024102 00000 n 
-0000024167 00000 n 
+0000024447 00000 n 
+0000024496 00000 n 
+0000024561 00000 n 
 0000000015 00000 n 
 0000000112 00000 n 
 0000000214 00000 n 
@@ -1376,9 +1405,9 @@ xref
 0000000689 00000 n 
 0000015269 00000 n 
 0000015417 00000 n 
-0000023904 00000 n 
+0000024298 00000 n 
 trailer
 << /Size 13 /Root 1 0 R /Info 3 0 R >>
 startxref
-24297
+24691
 %%EOF

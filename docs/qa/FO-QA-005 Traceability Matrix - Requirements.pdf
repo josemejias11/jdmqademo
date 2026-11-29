@@ -7,7 +7,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 17789 >>
+<< /Length 17743 >>
 stream
 q
 50.4 255.409 621 302.591 re W n
@@ -581,7 +581,7 @@ q
 BT
 /F1 10 Tf
 1 0 0 1 129.15 394.109 Tm
-(Logout ends the session and protected pages redirect to login) Tj
+(Logout ends the session and returns the user to the login page) Tj
 ET
 Q
 q
@@ -743,7 +743,7 @@ q
 BT
 /F1 10 Tf
 1 0 0 1 129.15 349.109 Tm
-(A user can create a task: title 3-100 characters, description up to 500) Tj
+(A user can create a task; a description over 500 characters is rejected) Tj
 ET
 Q
 q
@@ -959,7 +959,7 @@ q
 BT
 /F1 10 Tf
 1 0 0 1 129.15 289.109 Tm
-(API login returns a JWT and task endpoints reject requests without one) Tj
+(API login returns a JWT) Tj
 ET
 Q
 q
@@ -2631,17 +2631,17 @@ endobj
 xref
 0 10
 0000000000 65535 f 
-0000039829 00000 n 
-0000039878 00000 n 
-0000039941 00000 n 
+0000039783 00000 n 
+0000039832 00000 n 
+0000039895 00000 n 
 0000000015 00000 n 
 0000000112 00000 n 
 0000000214 00000 n 
-0000018056 00000 n 
-0000018192 00000 n 
-0000039693 00000 n 
+0000018010 00000 n 
+0000018146 00000 n 
+0000039647 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /Info 3 0 R >>
 startxref
-40078
+40032
 %%EOF

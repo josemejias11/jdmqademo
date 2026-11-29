@@ -23,15 +23,23 @@ onFlowComplete:
     file: ../subflows/find-task.yaml
     env:
       TITLE: ${output.title}
-# Pending filter shows the new (pending) task
+# The search box scopes the list to this flow's task. The search value is itself visible text,
+# so card presence is asserted through its accessible button labels and the empty state.
+# New task is pending: Pending shows it, Completed hides it.
 - tapOn: Pending
-- assertVisible: ${output.title}
-# Completed filter hides it
+- assertVisible: Mark as completed
+- assertNotVisible: No tasks found
 - tapOn: Completed
 - assertVisible: No tasks found
-# Complete it, then the Completed filter shows it and Pending hides it
+- assertNotVisible: Mark as completed
+# Complete it: Completed shows it, Pending hides it.
 - tapOn: All
+- assertVisible: Mark as completed
 - tapOn: Mark as completed
+- assertVisible: Mark as pending
 - tapOn: Completed
-- assertVisible: ${output.title}
+- assertVisible: Mark as pending
+- assertNotVisible: No tasks found
 - tapOn: Pending
+- assertVisible: No tasks found
+- assertNotVisible: Mark as pending

@@ -6,4 +6,6 @@ appId: com.apple.mobilesafari
 - tapOn: Search tasks...
 - inputText: ${TITLE}
 - tapOn: My Tasks
-- assertVisible: ${TITLE}
+- assertVisible:
+    text: ${TITLE}
+    index: 1

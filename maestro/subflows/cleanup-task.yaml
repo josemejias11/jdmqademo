@@ -1,13 +1,21 @@
 appId: com.apple.mobilesafari
 ---
 # Requires env TITLE. Idempotent: does nothing when the task is already gone.
+# The search box value is itself exposed as text, so the first match of ${TITLE} is the
+# input; `index: 1` is the card title and proves our own card is the one on screen.
 - openLink: ${APP_URL}/tasks
 - tapOn: Search tasks...
 - inputText: ${TITLE}
 - tapOn: My Tasks
+- extendedWaitUntil:
+    visible: Delete task|No tasks found
+    timeout: 10000
 - runFlow:
     when:
-      visible: Delete task
+      visible:
+        text: ${TITLE}
+        index: 1
     commands:
       - tapOn: Delete task
       - tapOn: Delete
+      - assertVisible: No tasks found

@@ -36,7 +36,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   // Reporter to use
-  reporter: [['html', { open: 'never' }], ['list']],
+  reporter: [['html', { open: 'always' }], ['list']],
 
   // Global setup for the entire test suite
   globalSetup: './e2e/config/global-setup.ts',

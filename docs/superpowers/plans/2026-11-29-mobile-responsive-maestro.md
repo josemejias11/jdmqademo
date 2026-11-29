@@ -33,13 +33,15 @@
 
 ---
 
-### Task 1: Playwright mobile projects + failing mobile specs  (qa-automation-engineer)
+### Task 1: Playwright mobile projects + failing mobile specs (qa-automation-engineer)
 
 **Files:**
+
 - Modify: `playwright.config.ts` (projects array, ~line 66-82)
 - Create: `e2e/specs/mobile/mobile-layout.spec.ts`
 
 **Interfaces:**
+
 - Produces: projects `iphone` (`devices['iPhone 14']`, WebKit) and `pixel` (`devices['Pixel 7']`, Chromium) with `testMatch: '**/specs/mobile/**/*.spec.ts'`; existing `chrome`/`firefox`/`webkit` projects gain `testIgnore: '**/specs/mobile/**'`. Spec uses existing fixtures (`withLogin`, `tasksPage`, `dashboardPage` from `@fixtures/test-fixtures`).
 
 - [ ] **Step 1: Add the two projects and the `testIgnore` on desktop projects.** Mobile projects must not run the api/visual/smoke specs.
@@ -54,20 +56,22 @@
   - `delete modal fits and is dismissible` (Review Focus 4): open delete modal; both `Cancel` and `Delete` buttons are fully inside the viewport (bounding box within `window.innerWidth/innerHeight`); Cancel closes it.
   - `logout reachable from collapsed navbar` (Review Focus 5): click `getByRole('button', { name: 'Toggle navigation' })`, click `Logout`, expect URL `/login`.
 - [ ] **Step 3: Run and verify they fail for the right reasons.**
-  Run: `npx playwright test --project=iphone --project=pixel e2e/specs/mobile`
-  Expected: FAIL (no `task-card`, buttons not found by name, overflow/targets) — not config or import errors.
+      Run: `npx playwright test --project=iphone --project=pixel e2e/specs/mobile`
+      Expected: FAIL (no `task-card`, buttons not found by name, overflow/targets) — not config or import errors.
 - [ ] **Step 4: Verify desktop is untouched.** Run: `npx playwright test --project=chrome --list | grep -c mobile` Expected: `0`.
 - [ ] **Step 5: Commit** — `git add playwright.config.ts e2e/specs/mobile && git commit -m "test(mobile): add iphone/pixel projects and failing mobile layout specs"`
 
 ---
 
-### Task 2: Responsive Tasks page and accessible controls  (web-engineer)
+### Task 2: Responsive Tasks page and accessible controls (web-engineer)
 
 **Files:**
+
 - Create: `src/utils/useIsMobile.ts`, `src/components/TaskCard.tsx`
 - Modify: `src/pages/Tasks.tsx` (table at ~201-262; filters ~121-170; modal ~265-290), `src/components/Navigation.tsx`, `src/components/TaskForm.tsx`, `src/pages/Dashboard.tsx` (only if Task 1 overflow specs fail there), `src/App.css`
 
 **Interfaces:**
+
 - Produces: `useIsMobile(): boolean` (matchMedia `(max-width: 767.98px)`, subscribes to `change`, SSR-safe default `false`); `TaskCard` props `{ task: Task; onToggle(id: string): void; onDelete(id: string): void }` rendering `data-testid="task-card"`, title, truncated description, and the same four actions as the table. Task type from `src/types.ts`.
 
 - [ ] **Step 1: Implement `useIsMobile` in `src/utils/useIsMobile.ts`.**
@@ -81,12 +85,14 @@
 
 ---
 
-### Task 3: Mobile visual snapshots  (qa-automation-engineer)
+### Task 3: Mobile visual snapshots (qa-automation-engineer)
 
 **Files:**
+
 - Create: `e2e/specs/mobile/mobile-visual.spec.ts` (snapshots land under its `-snapshots` dir, gitignored per `.gitignore`)
 
 **Interfaces:**
+
 - Consumes: Task 1 projects, Task 2 UI. Existing visual spec in `e2e/specs/visual/visual-regression.spec.ts` for the pattern.
 
 - [ ] **Step 1: Write tests** `mobile login`, `mobile tasks list with cards`, `mobile delete modal` using `toHaveScreenshot` with the same options as the desktop visual spec.
@@ -96,32 +102,36 @@
 
 ---
 
-### Task 4: Maestro flows  (qa-automation-engineer)
+### Task 4: Maestro flows (qa-automation-engineer)
 
 **Files:**
+
 - Create: `maestro/config.yaml`, `maestro/subflows/login.yaml`, `maestro/subflows/open-app.yaml`, `maestro/flows/01-login.yaml`, `02-create-task.yaml`, `03-toggle-task.yaml`, `04-filter-tasks.yaml`, `05-delete-task.yaml`, `06-logout.yaml`
 
 **Interfaces:**
+
 - Consumes: Task 2 accessible names ("Delete task", "Mark as completed", "Toggle navigation", …). Env vars `APP_URL` (default `http://127.0.0.1:3000`), `USERNAME`, `PASSWORD`.
 - Produces: flows runnable with `maestro test maestro/flows`; `open-app` = launch `com.apple.mobilesafari` + `openLink: ${APP_URL}`; `login` = fill username/password, tap Login, assert "My Tasks"/Dashboard visible.
 
 - [ ] **Step 1: Boot simulator and verify the toolchain.**
-  Run: `xcrun simctl boot "iPhone 17"; open -a Simulator; maestro --version` Expected: `2.13.0`.
+      Run: `xcrun simctl boot "iPhone 17"; open -a Simulator; maestro --version` Expected: `2.13.0`.
 - [ ] **Step 2: Write `open-app` and `login` subflows and `01-login.yaml`; run it.** Use `maestro studio` or `maestro hierarchy` to find how Safari exposes the form fields; target by label/text, never `point:`.
-  Run: `JAVA_HOME=... maestro test maestro/flows/01-login.yaml` Expected: PASS.
+      Run: `JAVA_HOME=... maestro test maestro/flows/01-login.yaml` Expected: PASS.
 - [ ] **Step 3: Write flows 02–06.** Each: runs `open-app` + `login`, uses a unique title (`evalScript: ${output.title = 'Maestro ' + Date.now()}`), asserts, then cleans up its own task (Review Focus 6) so reruns and failures don't leak data. 04 asserts Pending/Completed filters show/hide the right task; 05 asserts the delete modal (Confirm Delete -> Delete) removes it; 06 opens the navbar toggle and logs out.
 - [ ] **Step 4: Run the whole suite twice back-to-back.** `maestro test maestro/flows` Expected: 6/6 PASS both times (idempotent).
 - [ ] **Step 5: Add `config.yaml`** (flow ordering, tags `smoke` for 01/02) and commit.
 
 ---
 
-### Task 5: Run script, npm wiring, docs  (qa-automation-engineer)
+### Task 5: Run script, npm wiring, docs (qa-automation-engineer)
 
 **Files:**
+
 - Create: `scripts/maestro-ios.sh`, `maestro/README.md`
 - Modify: `package.json` (add `"test:maestro": "bash scripts/maestro-ios.sh"`), `.gitignore` (add `maestro/reports/`), `AGENTS.md` (Common Commands line)
 
 **Interfaces:**
+
 - Consumes: Task 4 flows. Produces: `npm run test:maestro` -> exit code from Maestro, JUnit report at `maestro/reports/report.xml`.
 
 - [ ] **Step 1: Write `scripts/maestro-ios.sh`** (`set -euo pipefail`): export `JAVA_HOME`; fail with a clear message if `maestro` or `xcrun simctl` is missing; boot `${SIM_DEVICE:-iPhone 17}` if not booted; start `npm run dev` in the background only if `http://127.0.0.1:3001/api/health` isn't already up, and kill it on exit via `trap`; wait for health; run `maestro test maestro/flows --format junit --output maestro/reports/report.xml`.

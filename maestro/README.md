@@ -29,7 +29,7 @@ Extra arguments are forwarded to Maestro, e.g. `npm run test:maestro -- --includ
 Use another device with `SIM_DEVICE="iPhone 17 Pro" npm run test:maestro`.
 
 The suite runs the workspace directory (`maestro test maestro`), not `maestro/flows`.
-Only the directory form applies `config.yaml` (flow order and tags). A full run takes about 3 minutes.
+Only the directory form applies `config.yaml` (flow order; tags live in each flow, and `--include-tags` works with either form). A full run takes about 3 minutes.
 
 ## Running one flow
 
@@ -63,5 +63,11 @@ Use `maestro studio` to inspect the Safari accessibility hierarchy and try comma
 ## Related: Playwright mobile visual baselines
 
 The mobile Playwright projects (`iphone`, `pixel`) use visual snapshots stored under
-`e2e/specs/visual/*-snapshots`. These baselines are git-ignored and local to each machine,
-so generate them locally (`npx playwright test --update-snapshots`) before relying on them.
+`e2e/specs/mobile/mobile-visual.spec.ts-snapshots/` (iphone only). These baselines are git-ignored and local to each machine,
+so generate them locally before relying on them:
+
+```bash
+npx playwright test --project=iphone e2e/specs/mobile/mobile-visual.spec.ts --update-snapshots
+```
+
+A bare `npx playwright test --update-snapshots` also rewrites the desktop baselines, so avoid it.

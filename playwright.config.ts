@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 // Read from environment or .env file
 dotenv.config({ path: path.join(__dirname, '.env') });
 
+const ciIgnore = process.env.CI ? [/visual/] : [];
+
 /**
  * See https://playwright.dev/docs/test-configuration
  */
@@ -67,19 +69,19 @@ export default defineConfig({
   projects: [
     {
       name: 'chrome',
-      testIgnore: '**/specs/mobile/**',
+      testIgnore: ['**/specs/mobile/**', ...ciIgnore],
       use: { ...devices['Desktop Chrome'], channel: 'chrome' }
     },
 
     {
       name: 'firefox',
-      testIgnore: '**/specs/mobile/**',
+      testIgnore: ['**/specs/mobile/**', ...ciIgnore],
       use: { ...devices['Desktop Firefox'], channel: 'moz-firefox' }
     },
 
     {
       name: 'webkit',
-      testIgnore: '**/specs/mobile/**',
+      testIgnore: ['**/specs/mobile/**', ...ciIgnore],
       use: { ...devices['Desktop Safari'] }
     },
 
@@ -87,12 +89,15 @@ export default defineConfig({
     {
       name: 'iphone',
       testMatch: '**/specs/mobile/**/*.spec.ts',
+      testIgnore: ciIgnore,
       use: { ...devices['iPhone 14'] }
     },
 
     {
       name: 'pixel',
       testMatch: '**/specs/mobile/**/*.spec.ts',
+      // Mobile visual baselines exist for iphone only
+      testIgnore: ['**/mobile-visual.spec.ts', ...ciIgnore],
       use: { ...devices['Pixel 7'] }
     }
   ],

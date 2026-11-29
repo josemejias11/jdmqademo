@@ -1,5 +1,5 @@
 /**
- * Mobile visual regression (runs under the `iphone` and `pixel` projects).
+ * Mobile visual regression (runs under the `iphone` project only; pixel ignores it, no baselines).
  *
  * Baselines live in `mobile-visual.spec.ts-snapshots/`, which is gitignored
  * (`**\/*-snapshots/`, `*.png`) like the desktop visual specs. They are NOT

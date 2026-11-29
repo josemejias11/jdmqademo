@@ -8,4 +8,12 @@ env:
   PASSWORD: changeme
 ---
 - runFlow: ../subflows/open-app.yaml
+# Safari keeps localStorage across app restarts: force the logged-out state so the form is always exercised.
+- runFlow:
+    when:
+      visible: Welcome, .*
+    commands:
+      - tapOn: Toggle navigation
+      - tapOn: Logout
+- assertVisible: Please login to your account.
 - runFlow: ../subflows/login.yaml

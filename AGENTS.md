@@ -7,7 +7,7 @@
 - Backend: Express 4 + Node.js 20+
 - Test runner(s): Playwright 1.54, ESLint 9, Prettier 3
 - CI / infra: GitHub Actions, Docker, docker-compose
-- Key folders: `src/`, `server/`, `e2e/`, `.github/workflows/`
+- Key folders: `src/`, `server/`, `e2e/`, `maestro/`, `.github/workflows/`
 
 ## Project Shape
 
@@ -40,6 +40,7 @@ For this repo:
 - Frontend UI, routing, React state, Vite config, `src/` work -> `web-engineer`.
 - Express routes, controllers, middleware, auth, server runtime (`server/`) -> `web-engineer`.
 - Playwright specs, fixtures, locators, visual checks, test stability (`e2e/`) -> `qa-automation-engineer`.
+- Maestro iOS flows (`maestro/`) and `scripts/maestro-ios.sh` -> `qa-automation-engineer`.
 - GitHub Actions, Docker/docker-compose -> `devops-sre-engineer`.
 - Auth flows, new endpoints, secrets -> `security-engineer` review (read-only).
 - Architecture or cross-cutting decisions -> `tech-lead` (read-only).

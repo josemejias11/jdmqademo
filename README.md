@@ -129,7 +129,7 @@ npm run test:e2e               # Full suite — all browsers
 npm run test:e2e:chromium      # Chromium only (fastest)
 npm run test:e2e:firefox       # Firefox only
 npm run test:e2e:webkit        # WebKit/Safari only
-npm run test:e2e:mobile        # Mobile Chrome + Mobile Safari
+npm run test:e2e:mobile        # Mobile emulation (iPhone + Pixel projects)
 ```
 
 ### By Test Type
@@ -149,6 +149,17 @@ npm run test:e2e:debug         # Step-through debugger
 npm run test:e2e:report        # Open last HTML test report
 npm run test:e2e:clean         # Delete test-results/ and playwright-report/
 ```
+
+Note: `test:e2e:visual` does not include the mobile visual spec. Update its iPhone baselines with
+`npx playwright test --project=iphone e2e/specs/mobile/mobile-visual.spec.ts --update-snapshots`.
+
+### Maestro (iOS Safari, local only)
+
+Native-device flows for login, task CRUD, filters and logout live in `maestro/` and run in an iOS
+simulator (not in CI). Run them with `npm run test:maestro`.
+
+Requirements: Xcode with an iOS simulator runtime, `brew install maestro`, JDK 17.
+Details: [maestro/README.md](maestro/README.md).
 
 ---
 

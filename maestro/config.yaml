@@ -1,5 +1,5 @@
 # Workspace config: applied by `maestro test maestro` (NOT by `maestro test maestro/flows`).
-# Flows run in this order; subflows/ is not executed on its own.
+# Applying this file (directory form) sets flow order; subflows/ is not executed on its own.
 flows:
   - flows/*
 executionOrder:

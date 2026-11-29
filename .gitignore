@@ -63,3 +63,4 @@ qodana.yaml
 # Server
 /server/dist
 /server/.DS_Store
+.superpowers/

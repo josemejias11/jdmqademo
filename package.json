@@ -24,6 +24,7 @@
     "test:e2e:api": "playwright test e2e/specs/api",
     "test:e2e:report": "playwright show-report",
     "test:e2e:clean": "rimraf test-results playwright-report",
+    "test:maestro": "bash scripts/maestro-ios.sh",
     "install:browsers": "playwright install webkit"
   },
   "dependencies": {

@@ -64,3 +64,6 @@ qodana.yaml
 /server/dist
 /server/.DS_Store
 .superpowers/
+
+# Maestro reports
+maestro/reports/

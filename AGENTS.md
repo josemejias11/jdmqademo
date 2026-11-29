@@ -30,6 +30,7 @@
 - `npm run format` / `npm run format:check` - Prettier.
 - `npm run test:e2e` - Playwright suite.
 - `npm run test:e2e:smoke` / `npm run test:e2e:api` / `npm run test:e2e:visual` - focused Playwright suites.
+- `npm run test:maestro` - Maestro iOS Safari suite on the simulator (local only; see `maestro/README.md`).
 
 ## Subagent Routing
 

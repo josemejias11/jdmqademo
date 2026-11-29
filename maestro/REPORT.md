@@ -1,6 +1,6 @@
 # Mobile responsiveness and Maestro (iOS) — project report
 
-Date: 2026-11-29 · Branch: `main` · Design: `docs/superpowers/specs/2026-11-29-mobile-responsive-maestro-design.md` · Plan: `docs/superpowers/plans/2026-11-29-mobile-responsive-maestro.md`
+Date: 2026-11-29 · Branch: `main` · Design: `docs/superpowers/specs/2026-11-29-mobile-responsive-maestro-design.md` · Plan: removed after execution (see git history, commit `ac9c653d`)
 
 ## Why
 

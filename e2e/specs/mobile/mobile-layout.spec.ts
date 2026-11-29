@@ -27,15 +27,31 @@ async function expectInsideViewport(page: Page, locator: Locator): Promise<void>
 
 test.describe('Mobile layout', () => {
   test.beforeEach(async ({ tasksPage, authenticated: _authenticated }) => {
+    // `authenticated` is requested only for its login side effect
     await tasksPage.goto();
   });
 
-  test('should not overflow horizontally on any page', async ({ page }) => {
-    for (const path of ['/login', '/dashboard', '/tasks', '/tasks/new']) {
+  test('should not overflow horizontally on authenticated pages', async ({ page }) => {
+    const routes: Array<{ path: string; ready: () => Locator }> = [
+      { path: '/dashboard', ready: () => page.locator('h2.card-title') },
+      { path: '/tasks', ready: () => page.getByRole('heading', { name: 'My Tasks' }) },
+      { path: '/tasks/new', ready: () => page.locator('input[name="title"]') }
+    ];
+    for (const { path, ready } of routes) {
       await page.goto(path);
-      await expect(page.locator('body')).toBeVisible();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(ready()).toBeVisible();
       await expectNoHorizontalOverflow(page);
     }
+  });
+
+  test('should not overflow horizontally on the login page', async ({ page }) => {
+    // Drop the session so /login is not redirected to the dashboard
+    await page.evaluate(() => localStorage.removeItem('auth_token'));
+    await page.goto('/login');
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.locator('input[name="username"]')).toBeVisible();
+    await expectNoHorizontalOverflow(page);
   });
 
   test('should render tasks as cards instead of a table', async ({ tasksPage, page }) => {
@@ -77,12 +93,17 @@ test.describe('Mobile layout', () => {
     await expectNoHorizontalOverflow(page);
   });
 
-  test('should fit the empty and filtered-empty states', async ({ page }) => {
+  test('should fit the empty and filtered-empty states', async ({ tasksPage, page }) => {
     await expect(page.getByText('No tasks found')).toBeVisible();
     await expectNoHorizontalOverflow(page);
 
+    // A task makes the list non-empty, so the next empty state is caused by the filter alone
+    await tasksPage.createTask({ title: `Test Filter ${generateUnique()}`, description: 'Filter' });
+    await expect(page.getByText('No tasks found')).toBeHidden();
+
     await page.getByPlaceholder('Search tasks...').fill(`nomatch-${generateUnique()}`);
     await expect(page.getByText('No tasks found')).toBeVisible();
+    await expect(page.getByText('Try changing your search or filter criteria')).toBeVisible();
     await expectNoHorizontalOverflow(page);
   });
 

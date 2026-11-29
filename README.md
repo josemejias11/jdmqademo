@@ -4,7 +4,7 @@ A full-stack demo application for showcasing QA automation practices with a Play
 
 ## Overview
 
-**JDM QA Demo** is a React + Express task management app built as a demonstration platform for end-to-end testing with Playwright. It covers the full automation stack: authentication flows, CRUD operations, API testing, visual regression, and cross-browser execution — all from a single unified project.
+**JDM QA Demo** is a React + Express task management app built as a demonstration platform for end-to-end testing with Playwright. It covers the full automation stack: authentication flows, CRUD operations, API testing, visual regression, cross-browser execution, and mobile testing (responsive layout, Playwright mobile emulation, and Maestro on an iOS simulator) — all from a single unified project.
 
 ---
 
@@ -14,7 +14,7 @@ A full-stack demo application for showcasing QA automation practices with a Play
 | ------------ | ------------------------------------------------------------- |
 | **Frontend** | React 18, TypeScript, Bootstrap 5, React Router, Formik + Yup |
 | **Backend**  | Express 4, Node.js ≥ 20, JWT auth, Express Validator          |
-| **Testing**  | Playwright 1.54, TypeScript, Page Object Model                |
+| **Testing**  | Playwright 1.54, TypeScript, Page Object Model, Maestro (iOS) |
 | **Tooling**  | Vite 8, ESLint 9, Prettier, TSX, Concurrently                 |
 
 ---
@@ -45,10 +45,13 @@ jdmqademo/
 │   │   ├── api/                # API endpoint tests
 │   │   ├── auth/               # Authentication flow tests
 │   │   ├── dashboard/          # Dashboard component tests
+│   │   ├── mobile/             # Mobile layout + visual specs (iphone/pixel)
 │   │   ├── smoke/              # Critical path tests
 │   │   ├── tasks/              # Task CRUD tests
 │   │   └── visual/             # Visual regression tests
 │   └── utils/                  # helpers.ts, test-data-cleanup.ts
+├── maestro/                    # Maestro iOS flows, subflows, config, report
+├── scripts/                    # maestro-ios.sh run script
 ├── playwright.config.ts        # Playwright configuration
 ├── vite.config.ts              # Vite/frontend configuration
 ├── tsconfig.json               # Frontend TypeScript config
@@ -159,7 +162,7 @@ Native-device flows for login, task CRUD, filters and logout live in `maestro/` 
 simulator (not in CI). Run them with `npm run test:maestro`.
 
 Requirements: Xcode with an iOS simulator runtime, `brew install maestro`, JDK 17.
-Details: [maestro/README.md](maestro/README.md).
+Details: [maestro/README.md](maestro/README.md). Project report: [maestro/REPORT.md](maestro/REPORT.md).
 
 ---
 
@@ -189,14 +192,16 @@ import { config } from '@config/config';
 
 ### Test Suites
 
-| Suite     | File                                     | Coverage                                         |
-| --------- | ---------------------------------------- | ------------------------------------------------ |
-| Auth      | `specs/auth/authentication.spec.ts`      | Login, logout, error handling, session retention |
-| Dashboard | `specs/dashboard/dashboard.spec.ts`      | Stats, navigation, task reflection               |
-| Tasks     | `specs/tasks/task-management.spec.ts`    | Create, toggle, delete, filter                   |
-| Smoke     | `specs/smoke/smoke.spec.ts`              | End-to-end critical user journey                 |
-| API       | `specs/api/api.spec.ts`                  | JWT auth, task CRUD via API                      |
-| Visual    | `specs/visual/visual-regression.spec.ts` | Screenshot baseline comparison                   |
+| Suite         | File                                     | Coverage                                         |
+| ------------- | ---------------------------------------- | ------------------------------------------------ |
+| Auth          | `specs/auth/authentication.spec.ts`      | Login, logout, error handling, session retention |
+| Dashboard     | `specs/dashboard/dashboard.spec.ts`      | Stats, navigation, task reflection               |
+| Tasks         | `specs/tasks/task-management.spec.ts`    | Create, toggle, delete, filter                   |
+| Smoke         | `specs/smoke/smoke.spec.ts`              | End-to-end critical user journey                 |
+| API           | `specs/api/api.spec.ts`                  | JWT auth, task CRUD via API                      |
+| Visual        | `specs/visual/visual-regression.spec.ts` | Screenshot baseline comparison                   |
+| Mobile        | `specs/mobile/mobile-layout.spec.ts`     | Phone layout, cards, a11y names, touch targets   |
+| Mobile visual | `specs/mobile/mobile-visual.spec.ts`     | iPhone screenshots (local baselines)             |
 
 ---
 

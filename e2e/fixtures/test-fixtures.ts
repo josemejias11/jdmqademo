@@ -22,8 +22,17 @@ export const test = base.extend<{
   },
 
   // Inject x-test-session-id into every browser request
-  page: async ({ browser, sessionId }, use) => {
+  // Device-emulation options are forwarded so mobile projects (iphone/pixel) really emulate a phone
+  page: async (
+    { browser, sessionId, viewport, isMobile, hasTouch, deviceScaleFactor, userAgent },
+    use
+  ) => {
     const context = await browser.newContext({
+      viewport,
+      isMobile,
+      hasTouch,
+      deviceScaleFactor,
+      userAgent,
       extraHTTPHeaders: { 'x-test-session-id': sessionId }
     });
     const page = await context.newPage();

@@ -67,17 +67,33 @@ export default defineConfig({
   projects: [
     {
       name: 'chrome',
+      testIgnore: '**/specs/mobile/**',
       use: { ...devices['Desktop Chrome'], channel: 'chrome' }
     },
 
     {
       name: 'firefox',
+      testIgnore: '**/specs/mobile/**',
       use: { ...devices['Desktop Firefox'], channel: 'moz-firefox' }
     },
 
     {
       name: 'webkit',
+      testIgnore: '**/specs/mobile/**',
       use: { ...devices['Desktop Safari'] }
+    },
+
+    // Mobile emulation projects — only run the mobile specs
+    {
+      name: 'iphone',
+      testMatch: '**/specs/mobile/**/*.spec.ts',
+      use: { ...devices['iPhone 14'] }
+    },
+
+    {
+      name: 'pixel',
+      testMatch: '**/specs/mobile/**/*.spec.ts',
+      use: { ...devices['Pixel 7'] }
     }
   ],
 

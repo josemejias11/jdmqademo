@@ -20,7 +20,7 @@ npm run test:maestro
 
 The script (`scripts/maestro-ios.sh`):
 
-1. boots the simulator (`SIM_DEVICE`, default `iPhone 17`; an already-booted device is fine),
+1. boots the simulator (`SIM_DEVICE`, default `iPhone 17`; an already-booted device is fine) and opens Xcode's Device Hub (`Xcode.app/Contents/Applications/DeviceHub.app`) so the device is visible,
 2. starts `npm run dev` only if `http://127.0.0.1:3001/api/health` is not already up, and stops exactly what it started on exit,
 3. runs `maestro test maestro` and writes a JUnit report to `maestro/reports/report.xml` (git-ignored),
 4. exits with Maestro's exit code.
@@ -58,7 +58,9 @@ Use `maestro studio` to inspect the Safari accessibility hierarchy and try comma
   so flows tap `index: 1`.
 - `hideKeyboard` fails in Safari. Tap a non-interactive heading to blur a field instead.
 - The search box value is itself visible text, so you cannot assert a searched title is hidden. Assert the empty state ("No tasks found") instead.
-- Simulator.app may not open from a headless shell. Maestro and `simctl` work without the GUI.
+- `simctl boot` is headless. Xcode 27 no longer ships Simulator.app; the script opens Device Hub instead (skipped if it is not installed).
+  Maestro and `simctl` work without the GUI.
+- Maestro 2.x prints "Requested 1 shards, but it cannot be higher than the number of flows (0)" when running the directory form. It is harmless; the flows still run.
 
 ## Related: Playwright mobile visual baselines
 

@@ -60,6 +60,11 @@ if ! boot_out="$(xcrun simctl boot "$SIM_DEVICE" 2>&1)"; then
   esac
 fi
 xcrun simctl bootstatus "$SIM_DEVICE" -b >/dev/null
+# `simctl boot` is headless. Xcode 27 replaced Simulator.app with DeviceHub.app; open it so the device is visible.
+DEVICE_HUB_APP="$(xcode-select -p)/../Applications/DeviceHub.app"
+if [ -d "$DEVICE_HUB_APP" ]; then
+  open "$DEVICE_HUB_APP" >/dev/null 2>&1 || true
+fi
 
 if curl -fsS "$API_HEALTH_URL" >/dev/null 2>&1; then
   echo "Dev servers already running; reusing them."

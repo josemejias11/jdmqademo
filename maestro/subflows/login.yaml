@@ -1,0 +1,35 @@
+appId: com.apple.mobilesafari
+---
+# Safari/WebKit selector learnings (iOS 27.2, Maestro 2.13):
+# - Each web <label> + <input> pair is exposed twice with the same accessibility text;
+#   index 0 is the label, index 1 is the input. Tap `index: 1` to focus the input reliably.
+# - hideKeyboard fails in Safari; tap a non-interactive heading text to blur instead.
+# - After a successful login iOS shows a system "Save Password?" sheet that hides the page
+#   (it is exposed in the hierarchy as text); dismiss it with "Not Now" (never "Never for This Website",
+#   which would change device state permanently).
+# - Safari's session (localStorage) survives app restarts, so login is conditional.
+- runFlow:
+    when:
+      visible: Please login to your account.
+    commands:
+      - tapOn:
+          text: Username
+          index: 1
+      - inputText: ${USERNAME}
+      - tapOn: Please login to your account.
+      - tapOn:
+          text: Password
+          index: 1
+      - inputText: ${PASSWORD}
+      - tapOn: Please login to your account.
+      - tapOn: Login
+      - extendedWaitUntil:
+          visible: Not Now|Welcome, .*
+          timeout: 15000
+      - runFlow:
+          when:
+            visible: Not Now
+          commands:
+            - tapOn: Not Now
+- assertVisible:
+    text: Welcome, .*

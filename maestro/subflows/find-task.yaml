@@ -1,0 +1,9 @@
+appId: com.apple.mobilesafari
+---
+# Requires env TITLE. Opens the Tasks page and searches for the title so that only this
+# flow's card is on screen (the list may contain tasks left behind by other runs).
+- openLink: ${APP_URL}/tasks
+- tapOn: Search tasks...
+- inputText: ${TITLE}
+- tapOn: My Tasks
+- assertVisible: ${TITLE}

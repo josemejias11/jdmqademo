@@ -1,0 +1,6 @@
+appId: com.apple.mobilesafari
+---
+- launchApp:
+    appId: com.apple.mobilesafari
+    stopApp: true
+- openLink: ${APP_URL}

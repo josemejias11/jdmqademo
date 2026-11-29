@@ -1,0 +1,29 @@
+appId: com.apple.mobilesafari
+name: Delete task
+tags:
+  - regression
+env:
+  APP_URL: http://127.0.0.1:3000
+  USERNAME: admin
+  PASSWORD: changeme
+onFlowComplete:
+  - runFlow:
+      file: ../subflows/cleanup-task.yaml
+      env:
+        TITLE: ${output.title}
+---
+- evalScript: ${output.title = 'Maestro ' + Date.now()}
+- runFlow: ../subflows/open-app.yaml
+- runFlow: ../subflows/login.yaml
+- runFlow:
+    file: ../subflows/create-task.yaml
+    env:
+      TITLE: ${output.title}
+- runFlow:
+    file: ../subflows/find-task.yaml
+    env:
+      TITLE: ${output.title}
+- tapOn: Delete task
+- assertVisible: Confirm Delete
+- tapOn: Delete
+- assertVisible: No tasks found

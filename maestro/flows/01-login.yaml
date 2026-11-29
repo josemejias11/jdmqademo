@@ -1,0 +1,11 @@
+appId: com.apple.mobilesafari
+name: Login
+tags:
+  - smoke
+env:
+  APP_URL: http://127.0.0.1:3000
+  USERNAME: admin
+  PASSWORD: changeme
+---
+- runFlow: ../subflows/open-app.yaml
+- runFlow: ../subflows/login.yaml

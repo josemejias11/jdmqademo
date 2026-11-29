@@ -1,0 +1,13 @@
+appId: com.apple.mobilesafari
+---
+# Requires env TITLE. Idempotent: does nothing when the task is already gone.
+- openLink: ${APP_URL}/tasks
+- tapOn: Search tasks...
+- inputText: ${TITLE}
+- tapOn: My Tasks
+- runFlow:
+    when:
+      visible: Delete task
+    commands:
+      - tapOn: Delete task
+      - tapOn: Delete

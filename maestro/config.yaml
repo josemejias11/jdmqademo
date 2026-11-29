@@ -1,0 +1,13 @@
+# Workspace config for `maestro test maestro/flows`.
+# Flows run in this order; subflows/ is not executed on its own.
+flows:
+  - flows/*
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - Login
+    - Create task
+    - Toggle task
+    - Filter tasks
+    - Delete task
+    - Logout

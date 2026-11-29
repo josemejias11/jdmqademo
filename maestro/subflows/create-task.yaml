@@ -1,0 +1,10 @@
+appId: com.apple.mobilesafari
+---
+# Requires env TITLE. Fields are targeted by their placeholder text (exposed as text by Safari);
+# the "Title *" label is a separate, non-focusing element.
+- openLink: ${APP_URL}/tasks/new
+- tapOn: Enter task title
+- inputText: ${TITLE}
+- tapOn: Create New Task
+- tapOn: Create Task
+- assertVisible: ${TITLE}

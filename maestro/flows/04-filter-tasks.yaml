@@ -1,0 +1,37 @@
+appId: com.apple.mobilesafari
+name: Filter tasks
+tags:
+  - regression
+env:
+  APP_URL: http://127.0.0.1:3000
+  USERNAME: admin
+  PASSWORD: changeme
+onFlowComplete:
+  - runFlow:
+      file: ../subflows/cleanup-task.yaml
+      env:
+        TITLE: ${output.title}
+---
+- evalScript: ${output.title = 'Maestro ' + Date.now()}
+- runFlow: ../subflows/open-app.yaml
+- runFlow: ../subflows/login.yaml
+- runFlow:
+    file: ../subflows/create-task.yaml
+    env:
+      TITLE: ${output.title}
+- runFlow:
+    file: ../subflows/find-task.yaml
+    env:
+      TITLE: ${output.title}
+# Pending filter shows the new (pending) task
+- tapOn: Pending
+- assertVisible: ${output.title}
+# Completed filter hides it
+- tapOn: Completed
+- assertVisible: No tasks found
+# Complete it, then the Completed filter shows it and Pending hides it
+- tapOn: All
+- tapOn: Mark as completed
+- tapOn: Completed
+- assertVisible: ${output.title}
+- tapOn: Pending

@@ -1,0 +1,16 @@
+appId: com.apple.mobilesafari
+name: Logout
+tags:
+  - regression
+env:
+  APP_URL: http://127.0.0.1:3000
+  USERNAME: admin
+  PASSWORD: changeme
+---
+- runFlow: ../subflows/open-app.yaml
+- runFlow: ../subflows/login.yaml
+# On mobile the Logout button lives inside the collapsed navbar
+- assertNotVisible: Logout
+- tapOn: Toggle navigation
+- tapOn: Logout
+- assertVisible: Please login to your account.

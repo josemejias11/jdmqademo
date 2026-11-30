@@ -50,6 +50,7 @@ jdmqademo/
 │   │   ├── tasks/              # Task CRUD tests
 │   │   └── visual/             # Visual regression tests
 │   └── utils/                  # helpers.ts, test-data-cleanup.ts
+├── docs/qa/                    # QA documentation (PDF exports)
 ├── maestro/                    # Maestro iOS flows, subflows, config, report
 ├── scripts/                    # maestro-ios.sh run script
 ├── playwright.config.ts        # Playwright configuration
@@ -202,6 +203,10 @@ import { config } from '@config/config';
 | Visual        | `specs/visual/visual-regression.spec.ts` | Screenshot baseline comparison                   |
 | Mobile        | `specs/mobile/mobile-layout.spec.ts`     | Phone layout, cards, a11y names, touch targets   |
 | Mobile visual | `specs/mobile/mobile-visual.spec.ts`     | iPhone screenshots (local baselines)             |
+
+### QA Documentation
+
+Test plan, test case specification, traceability matrix and test results (Cycle 1) are available as PDF exports in [`docs/qa/`](docs/qa/README.md).
 
 ---
 
